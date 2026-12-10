@@ -22,6 +22,6 @@ p{color:#b9d3c2;font-size:14px;margin:18px 0 0}
 <a id="as" href="https://apps.apple.com/app/id6839745044" target="_blank" rel="noopener">App Store</a>
 <a id="gp" href="https://play.google.com/store/apps/details?id=com.maestrogaming.maestro" target="_blank" rel="noopener">Google Play</a>
 </div>
-<script>/* iPhone: App Store first; Android: Google Play first */try{var u=navigator.userAgent,b=document.querySelector(".btns");if(/android/i.test(u))b.insertBefore(document.getElementById("gp"),b.firstChild);}catch(e){}</script>
+<script>/* the phone goes straight to its own store; a computer (or if the jump fails) sees both buttons */try{var u=navigator.userAgent,b=document.querySelector(".btns"),ios=/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/android/i.test(u);if(and)b.insertBefore(document.getElementById("gp"),b.firstChild);if(ios)location.replace(document.getElementById("as").href);else if(and)location.replace(document.getElementById("gp").href);}catch(e){}</script>
 </body>
 </html>
